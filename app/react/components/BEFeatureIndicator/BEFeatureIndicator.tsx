@@ -1,14 +1,6 @@
 import { ReactNode } from 'react';
-import clsx from 'clsx';
-import { Briefcase } from 'lucide-react';
-
-import './BEFeatureIndicator.css';
 
 import { FeatureId } from '@/react/portainer/feature-flags/enums';
-
-import { Icon } from '@@/Icon';
-
-import { getFeatureDetails } from './utils';
 
 export interface Props {
   featureId: FeatureId;
@@ -23,27 +15,6 @@ export function BEFeatureIndicator({
   showIcon = true,
   className = '',
 }: Props) {
-  const { url, limitedToBE = false } = getFeatureDetails(featureId);
-
-  return (
-    <>
-      {limitedToBE && (
-        <a
-          className={clsx('be-indicator vertical-center text-xs', className)}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {showIcon && (
-            <Icon icon={Briefcase} className="be-indicator-icon mr-1" />
-          )}
-          <span className="be-indicator-label break-words">
-            Business Feature
-          </span>
-        </a>
-      )}
-
-      {children(limitedToBE)}
-    </>
-  );
+  // Business Edition indicators are hidden in ai@proedge
+  return <>{children(false)}</>;
 }

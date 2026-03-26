@@ -32,7 +32,7 @@ export function ApplicationSummarySection({
   return (
     <FormSection title="Summary" isFoldable defaultFolded={false}>
       <TextTip color="blue">
-        Portainer will execute the following Kubernetes actions.
+        ai@proedge will execute the following Kubernetes actions.
       </TextTip>
       <ul className="w-full small text-muted ml-5">
         {appResourceSummaries.map((summary) => (

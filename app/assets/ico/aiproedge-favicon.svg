@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img">
+  <title>ai@proedge</title>
+  <defs>
+    <linearGradient id="fg" x1="16" y1="2" x2="16" y2="30.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#c2570c"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield body -->
+  <path d="M16 2 L28.5 7 L28.5 18 C28.5 25.5 22.5 29.5 16 30.5 C9.5 29.5 3.5 25.5 3.5 18 L3.5 7 Z"
+        fill="url(#fg)"/>
+  <!-- Inner bevel highlight -->
+  <path d="M16 4.5 L26.5 9 L26.5 18 C26.5 23.8 21.5 27.2 16 28.8 C10.5 27.2 5.5 23.8 5.5 18 L5.5 9 Z"
+        fill="white" fill-opacity="0.18"/>
+  <!-- Bottom edge shadow for depth -->
+  <path d="M16 30.5 C9.5 29.5 3.5 25.5 3.5 18 L3.5 22 C3.5 27.5 9.5 30.5 16 31.5 C22.5 30.5 28.5 27.5 28.5 22 L28.5 18 C28.5 25.5 22.5 29.5 16 30.5Z"
+        fill="black" fill-opacity="0.12"/>
+  <!-- "ai" monogram -->
+  <text x="16" y="21"
+        text-anchor="middle"
+        font-family="'Inter','Helvetica Neue',Arial,sans-serif"
+        font-size="11"
+        font-weight="800"
+        fill="white"
+        letter-spacing="-0.3">ai</text>
+</svg>

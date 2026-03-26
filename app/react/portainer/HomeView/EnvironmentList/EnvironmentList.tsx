@@ -211,7 +211,7 @@ export function EnvironmentList({ onClickBrowse, onRefresh }: Props) {
             />
           </div>
           <div
-            className="blocklist mt-5 !space-y-2 !p-0"
+            className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4"
             data-cy="home-endpointList"
             role="list"
           >

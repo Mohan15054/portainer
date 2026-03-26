@@ -18,6 +18,10 @@ module.exports = {
       'legacy-grey-3': 'var(--grey-3)',
       'legacy-blue-2': 'var(--blue-2)',
       'legacy-blue-9': 'var(--blue-9)',
+      // ai@proedge brand tokens
+      'brand-primary': '#F97316',
+      'brand-dark': '#161719',
+      'brand-accent': '#EA6C0A',
     },
     extend: {
       fontFamily: {

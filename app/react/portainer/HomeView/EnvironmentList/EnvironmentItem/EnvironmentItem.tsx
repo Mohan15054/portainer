@@ -19,7 +19,6 @@ import { useTags } from '@/portainer/tags/queries';
 import { EdgeIndicator } from '@@/EdgeIndicator';
 import { EnvironmentStatusBadge } from '@@/EnvironmentStatusBadge';
 import { Link } from '@@/Link';
-import { BlocklistItem } from '@@/Blocklist/BlocklistItem';
 
 import { EnvironmentIcon } from './EnvironmentIcon';
 import { EnvironmentStats } from './EnvironmentStats';
@@ -28,6 +27,7 @@ import { EnvironmentTypeTag } from './EnvironmentTypeTag';
 import { EnvironmentBrowseButtons } from './EnvironmentBrowseButtons';
 import { EditButtons } from './EditButtons';
 import { AgentDetails } from './AgentDetails';
+import styles from './EnvironmentItem.module.css';
 
 interface Props {
   environment: Environment;
@@ -45,87 +45,102 @@ export function EnvironmentItem({
   isActive,
 }: Props) {
   const isEdge = isEdgeEnvironment(environment.Type);
-
   const snapshotTime = getSnapshotTime(environment);
-
   const tags = useEnvironmentTagNames(environment.TagIds);
   const dashboardRoute = getDashboardRoute(environment);
 
   return (
-    <div className="relative">
-      <BlocklistItem
-        as={dashboardRoute.to ? Link : 'button'}
-        className={clsx('!m-0 min-h-[110px] !pr-56', {
-          'cursor-default': !dashboardRoute.to,
-          'no-link': dashboardRoute.to,
-        })}
-        onClick={onClickBrowse}
-        to={dashboardRoute.to}
-        params={dashboardRoute.params}
-      >
-        <div className="ml-2 flex justify-center self-center">
+    <div
+      role="listitem"
+      className={clsx(styles.card, { [styles.cardActive]: isActive })}
+    >
+      {/* ── Card Header ─────────────────────────────── */}
+      <div className={styles.header}>
+        <div className={styles.iconWrapper}>
           <EnvironmentIcon
             type={environment.Type}
             containerEngine={environment.ContainerEngine}
           />
         </div>
-        <div className="ml-3 mr-auto flex flex-col items-start justify-center gap-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-bold">{environment.Name}</span>
+        <div className={styles.nameSection}>
+          <div className={styles.nameRow}>
+            {dashboardRoute.to ? (
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+              <span onClick={onClickBrowse}>
+                <Link
+                  to={dashboardRoute.to}
+                  params={dashboardRoute.params}
+                  className={clsx(styles.name, 'no-link')}
+                  data-cy="home-endpointLink"
+                >
+                  {environment.Name}
+                </Link>
+              </span>
+            ) : (
+              <span className={styles.name}>{environment.Name}</span>
+            )}
+            {/* Edit / settings icons */}
+            <EditButtons environment={environment} />
+          </div>
+
+          <div className={styles.badgeRow}>
             {isEdge ? (
               <EdgeIndicator environment={environment} showLastCheckInDate />
             ) : (
-              <>
-                <EnvironmentStatusBadge status={environment.Status} />
-                {snapshotTime && (
-                  <span
-                    className="small text-muted vertical-center gap-1"
-                    title="Last snapshot time"
-                  >
-                    <Activity className="icon icon-sm" aria-hidden="true" />
-                    {snapshotTime}
-                  </span>
-                )}
-              </>
+              <EnvironmentStatusBadge status={environment.Status} />
             )}
-            <EngineVersion environment={environment} />
-            {!isEdge && (
-              <span className="text-muted small vertical-center">
-                {stripProtocol(environment.URL)}
-              </span>
-            )}
-          </div>
-          <div className="small text-muted flex flex-wrap items-center gap-x-4 gap-y-2">
-            {groupName && (
-              <span className="font-semibold">
-                <span>Group: </span>
-                <span>{groupName}</span>
-              </span>
-            )}
-            <span className="vertical-center gap-1">
-              <Tag className="icon icon-sm" aria-hidden="true" />
-              {tags}
-            </span>
             <EnvironmentTypeTag environment={environment} />
-            <AgentDetails environment={environment} />
           </div>
-          <EnvironmentStats environment={environment} />
         </div>
-      </BlocklistItem>
-      {/* 
-      Buttons are extracted out of the main button because it causes errors with react and accessibility issues
-      see https://stackoverflow.com/questions/66409964/warning-validatedomnesting-a-cannot-appear-as-a-descendant-of-a
-      */}
-      <div className="absolute inset-y-0 right-0 flex w-56 justify-end">
-        <div className="flex flex-1 items-center py-3">
-          <EnvironmentBrowseButtons
-            environment={environment}
-            onClickBrowse={onClickBrowse}
-            onClickDisconnect={onClickDisconnect}
-            isActive={isActive}
-          />
+      </div>
+
+      <div className={styles.divider} />
+
+      {/* ── Card Body ───────────────────────────────── */}
+      <div className={styles.body}>
+        {!isEdge && environment.URL && (
+          <div className={styles.metaUrl} title={environment.URL}>
+            {stripProtocol(environment.URL)}
+          </div>
+        )}
+
+        <div className={styles.metaRow}>
+          <EngineVersion environment={environment} />
+          {!isEdge && snapshotTime && (
+            <span className="vertical-center gap-1 small text-muted">
+              <Activity className="icon icon-xs" aria-hidden="true" />
+              {snapshotTime}
+            </span>
+          )}
         </div>
-        <EditButtons environment={environment} />
+
+        {groupName && (
+          <div className="small text-muted">
+            <span className="font-semibold">Group:</span> {groupName}
+          </div>
+        )}
+
+        <div className="small text-muted vertical-center gap-1 flex-wrap">
+          <Tag className="icon icon-xs flex-shrink-0" aria-hidden="true" />
+          <span>{tags}</span>
+        </div>
+
+        <AgentDetails environment={environment} />
+      </div>
+
+      {/* ── Stats ───────────────────────────────────── */}
+      <div className={styles.statsSection}>
+        <EnvironmentStats environment={environment} />
+      </div>
+
+      {/* ── Card Footer / Actions ───────────────────── */}
+      <div className={styles.footer}>
+        <EnvironmentBrowseButtons
+          environment={environment}
+          onClickBrowse={onClickBrowse}
+          onClickDisconnect={onClickDisconnect}
+          isActive={isActive}
+        />
       </div>
     </div>
   );

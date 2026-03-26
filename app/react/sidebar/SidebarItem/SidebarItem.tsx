@@ -106,7 +106,7 @@ function ItemAnchor({
         className,
         '!text-inherit no-underline hover:!text-inherit hover:!no-underline focus:!text-inherit focus:!no-underline',
         'flex h-8 w-full flex-1 items-center space-x-4 rounded-md text-sm',
-        'transition-colors duration-200 hover:bg-graphite-500',
+        'transition-colors duration-200 hover:bg-[var(--sidebar-item-hover-bg)]',
         {
           // submenu items are always expanded (in a tooltip or in the sidebar)
           'w-full justify-start px-3': isOpen || isSubMenu,

@@ -1,10 +1,7 @@
 import clsx from 'clsx';
-import { DownloadCloud } from 'lucide-react';
 
 import { useUIState } from '@/react/hooks/useUIState';
 import { useSystemVersion } from '@/react/portainer/system/useSystemVersion';
-
-import { Icon } from '@@/Icon';
 
 import styles from './UpdateNotifications.module.css';
 
@@ -35,14 +32,14 @@ export function UpdateNotification() {
         'border-blue-9 th-dark:border-gray-warm-9'
       )}
     >
-      <div className={clsx(styles.dismissTitle, 'vertical-center')}>
+      {/* <div className={clsx(styles.dismissTitle, 'vertical-center')}>
         <Icon icon={DownloadCloud} mode="primary" size="md" />
         <span className="space-left">
           New version available {LatestVersion}
         </span>
-      </div>
+      </div> */}
 
-      <div className={clsx(styles.actions)}>
+      {/* <div className={clsx(styles.actions)}>
         <button
           type="button"
           className={clsx(styles.dismissBtn, 'space-right')}
@@ -58,11 +55,7 @@ export function UpdateNotification() {
         >
           See what&apos;s new
         </a>
-      </div>
+      </div> */}
     </div>
   );
-
-  function onDismiss(version: string) {
-    uiStateStore.dismissUpdateVersion(version);
-  }
 }

@@ -41,7 +41,7 @@ const defaultFieldSettings = {
   ping: {
     label: 'Ping interval',
     tooltip:
-      'Interval used by this Edge agent to check in with the Portainer instance',
+      'Interval used by this Edge agent to check in with the ai@proedge instance',
   },
   snapshot: {
     label: 'Snapshot interval',
@@ -50,7 +50,7 @@ const defaultFieldSettings = {
   command: {
     label: 'Command interval',
     tooltip:
-      'Interval used by this Edge agent to fetch commands from the Portainer instance',
+      'Interval used by this Edge agent to fetch commands from the ai@proedge instance',
   },
 };
 

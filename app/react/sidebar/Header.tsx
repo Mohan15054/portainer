@@ -1,13 +1,10 @@
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import clsx from 'clsx';
 
-import { isBE } from '@/react/portainer/feature-flags/feature-flags.service';
-
 import { Link } from '@@/Link';
 
-import fullLogoBE from './portainer_logo-BE.svg';
-import fullLogoCE from './portainer_logo-CE.svg';
-import portainerIcon from './portainer-p-icon-white.svg';
+import AiproedgeLogo from './aiproedge_logo.svg?c';
+import AiproedgeIcon from './aiproedge_icon.svg?c';
 import { useSidebarState } from './useSidebarState';
 import styles from './Header.module.css';
 
@@ -28,7 +25,7 @@ export function Header({ logo: customLogo }: Props) {
         <Link
           to="portainer.home"
           data-cy="portainerSidebar-homeImage"
-          className="text-2xl text-white no-underline hover:text-white hover:no-underline focus:text-white focus:no-underline focus:outline-none"
+          className="text-2xl text-[var(--sidebar-text-color)] no-underline hover:text-[var(--sidebar-text-color)] hover:no-underline focus:text-[var(--sidebar-text-color)] focus:no-underline focus:outline-none"
         >
           <Logo customLogo={customLogo} isOpen={isOpen} />
         </Link>
@@ -36,27 +33,12 @@ export function Header({ logo: customLogo }: Props) {
           <div
             className={clsx(
               'space-x-1 pt-3 text-[9.4px] uppercase tracking-[.28em]',
-              'text-gray-3',
+              'text-[var(--sidebar-text-muted-color)]',
               'th-dark:text-gray-warm-6'
             )}
           >
             <span className="font-medium">Powered by</span>
-            <span className="font-semibold">
-              {isBE ? (
-                'portainer business'
-              ) : (
-                <a
-                  href="https://www.portainer.io/install-BE-now"
-                  className={clsx(
-                    'hover:underline',
-                    'text-blue-6 hover:text-blue-8',
-                    'th-dark:text-blue-7 th-dark:hover:text-blue-9'
-                  )}
-                >
-                  portainer community
-                </a>
-              )}
-            </span>
+            <span className="font-semibold">ai@proedge</span>
           </div>
         )}
       </div>
@@ -68,8 +50,8 @@ export function Header({ logo: customLogo }: Props) {
           styles.collapseBtn,
           'flex h-6 w-6 items-center justify-center rounded border-0',
           'transition-all duration-200',
-          'text-sm text-gray-4',
-          'bg-graphite-900 hover:bg-graphite-500',
+          'text-sm text-[var(--sidebar-toggle-text)]',
+          'bg-[var(--sidebar-toggle-bg)] hover:bg-[var(--sidebar-item-hover-bg)]',
           'absolute',
           { '-right-[10px]': !isOpen, 'right-6': isOpen }
         )}
@@ -82,18 +64,6 @@ export function Header({ logo: customLogo }: Props) {
   );
 }
 
-function getLogo(isOpen: boolean, customLogo?: string) {
-  if (customLogo) {
-    return customLogo;
-  }
-
-  if (!isOpen) {
-    return portainerIcon;
-  }
-
-  return isBE ? fullLogoBE : fullLogoCE;
-}
-
 function Logo({
   customLogo,
   isOpen,
@@ -101,15 +71,33 @@ function Logo({
   customLogo?: string;
   isOpen: boolean;
 }) {
-  const logo = getLogo(isOpen, customLogo);
+  if (customLogo) {
+    return (
+      <img
+        src={customLogo}
+        className={clsx('img-responsive', styles.logo, {
+          '!max-h-[27px]': !isOpen,
+        })}
+        alt="Logo"
+      />
+    );
+  }
+
+  if (!isOpen) {
+    return (
+      <AiproedgeIcon
+        width={32}
+        height={32}
+        aria-label="ai@proedge"
+      />
+    );
+  }
 
   return (
-    <img
-      src={logo}
-      className={clsx('img-responsive', styles.logo, {
-        '!max-h-[27px]': !isOpen,
-      })}
-      alt="Logo"
+    <AiproedgeLogo
+      width={164}
+      height={36}
+      aria-label="ai@proedge"
     />
   );
 }

@@ -102,7 +102,7 @@ export function EdgeScriptSettingsFieldset({
             }
             label="Allow self-signed certs"
             labelClass="col-sm-3 col-lg-2"
-            tooltip="When allowing self-signed certificates the edge agent will ignore the domain validation when connecting to Portainer via HTTPS"
+            tooltip="When allowing self-signed certificates the edge agent will ignore the domain validation when connecting to ai@proedge via HTTPS"
           />
         </div>
       </div>

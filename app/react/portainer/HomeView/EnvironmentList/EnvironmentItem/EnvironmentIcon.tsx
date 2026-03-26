@@ -10,6 +10,7 @@ import {
 import azure from '@/assets/ico/vendor/azure.svg';
 import docker from '@/assets/ico/vendor/docker.svg';
 import podman from '@/assets/ico/vendor/podman.svg';
+import edge from '@/assets/ico/vendor/device_edge.svg';
 
 import { Icon } from '@@/Icon';
 
@@ -25,7 +26,7 @@ export function EnvironmentIcon({ type, containerEngine }: Props) {
       if (containerEngine === ContainerEngine.Podman) {
         return (
           <img
-            src={podman}
+            src={edge}
             width="60"
             alt="podman environment"
             aria-hidden="true"
@@ -34,7 +35,7 @@ export function EnvironmentIcon({ type, containerEngine }: Props) {
       }
       return (
         <img
-          src={docker}
+          src={edge}
           width="60"
           alt="docker environment"
           aria-hidden="true"

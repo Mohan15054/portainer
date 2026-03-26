@@ -61,5 +61,5 @@ export function validation() {
  *
  */
 export function buildDefaultValue() {
-  return `${window.location.hostname}:8000`;
+  return `${window.location.hostname}:8001`;
 }

@@ -110,7 +110,7 @@ export function StackRedeployGitForm({ stack }: { stack: Stack }) {
   async function handleDeploy(values: FormValues) {
     const isSwarmStack = stack.Type === StackType.DockerSwarm;
     const result = await confirmStackUpdate(
-      'Any changes to this stack or application made locally in Portainer will be overridden, which may cause service interruption. Do you wish to continue?',
+      'Any changes to this stack or application made locally in ai@proedge will be overridden, which may cause service interruption. Do you wish to continue?',
       isSwarmStack
     );
 

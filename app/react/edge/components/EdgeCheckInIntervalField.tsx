@@ -38,7 +38,7 @@ export function EdgeCheckinIntervalField({
   onChange,
   isDefaultHidden = false,
   label = 'Poll frequency',
-  tooltip = 'Interval used by this Edge agent to check in with the Portainer instance. Affects Edge environment management and Edge compute features.',
+  tooltip = 'Interval used by this Edge agent to check in with the ai@proedge instance. Affects Edge environment management and Edge compute features.',
   size = 'small',
 }: Props) {
   const options = useIntervalOptions(

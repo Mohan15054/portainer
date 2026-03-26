@@ -10,7 +10,7 @@ export function LoadingDialog() {
   useWaitForServerStatus();
 
   return (
-    <Modal aria-label="Upgrade Portainer to Business Edition">
+    <Modal aria-label="ai@proedge upgrade">
       <Modal.Body>
         <div className="flex w-full flex-col items-center justify-center">
           <Icon
@@ -19,7 +19,7 @@ export function LoadingDialog() {
             aria-label="loading"
           />
 
-          <h1 className="!text-2xl">Upgrading Portainer...</h1>
+          <h1 className="!text-2xl">Upgrading ai@proedge...</h1>
 
           <p className="text-center text-xl text-gray-6">
             Please wait while we upgrade your Portainer to Business Edition.

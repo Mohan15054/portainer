@@ -188,7 +188,7 @@ function StatusHeader() {
             <div>
               To access the status of your edge stack, it is essential to
               upgrade your Edge Agent to a corresponding version that is
-              compatible with your Portainer server.
+              compatible with your ai@proedge server.
             </div>
           </>
         }

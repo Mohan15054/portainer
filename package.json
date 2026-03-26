@@ -1,14 +1,14 @@
 {
-  "author": "Portainer.io",
-  "name": "@portainer/ce",
-  "homepage": "http://portainer.io",
+  "author": "ai@proedge",
+  "name": "@aiproedge/platform",
+  "homepage": "https://aiproedge.io",
   "version": "2.39.0",
   "repository": {
     "type": "git",
-    "url": "git@github.com:portainer/portainer.git"
+    "url": "git@github.com:aiproedge/platform.git"
   },
   "bugs": {
-    "url": "https://github.com/portainer/portainer/issues"
+    "url": "https://github.com/aiproedge/platform/issues"
   },
   "licenses": [
     {

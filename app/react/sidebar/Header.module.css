@@ -3,3 +3,11 @@
   max-height: 55px;
   max-width: min(100%, 220px);
 }
+
+.logoExpanded {
+  display: block;
+}
+
+.logoCollapsed {
+  display: block;
+}

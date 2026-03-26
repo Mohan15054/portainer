@@ -173,7 +173,7 @@ function InnerForm({
         <FormSection title="Networking - Ingresses">
           <IngressClassDatatable
             onChange={onChangeControllers}
-            description="Enabling ingress controllers in your cluster allows them to be available in the Portainer UI for users to publish applications over HTTP/HTTPS. A controller must have a class name for it to be included here."
+            description="Enabling ingress controllers in your cluster allows them to be available in the ai@proedge UI for users to publish applications over HTTP/HTTPS. A controller must have a class name for it to be included here."
             values={values.ingressClasses}
             initialValues={initialValues.ingressClasses}
             isLoading={isIngressClassesLoading}

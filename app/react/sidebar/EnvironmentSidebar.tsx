@@ -141,7 +141,7 @@ function Title({ environment, onClear }: TitleProps) {
   return (
     <div className="flex items-center">
       <EnvironmentIcon className="mr-3 text-2xl" />
-      <span className="overflow-hidden text-ellipsis whitespace-nowrap text-white">
+      <span className="overflow-hidden text-ellipsis whitespace-nowrap text-[var(--sidebar-text-color)]">
         {environment.Name}
       </span>
 
@@ -151,7 +151,7 @@ function Title({ environment, onClear }: TitleProps) {
         onClick={onClear}
         className={clsx(
           styles.closeBtn,
-          'ml-auto mr-2 flex h-5 w-5 items-center justify-center rounded border-0 p-1 text-sm text-white transition-colors duration-200'
+          'ml-auto mr-2 flex h-5 w-5 items-center justify-center rounded border-0 p-1 text-sm text-[var(--sidebar-text-muted-color)] transition-colors duration-200'
         )}
       >
         <X />

@@ -10,7 +10,7 @@ export function NonAdminUpgradeDialog({
   onDismiss: () => void;
 }) {
   return (
-    <Modal aria-label="Upgrade Portainer to Business Edition">
+    <Modal aria-label="ai@proedge upgrade">
       <Modal.Header
         title="Contact your administrator"
         modalType={ModalType.Warn}

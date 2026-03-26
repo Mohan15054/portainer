@@ -1,6 +1,5 @@
 import {
   Users,
-  Award,
   Settings,
   HardDrive,
   Radio,
@@ -114,15 +113,6 @@ export function SettingsSidebar({
             data-cy="portainerSidebar-registries"
           />
 
-          {isBE && (
-            <SidebarItem
-              to="portainer.licenses"
-              label="Licenses"
-              icon={Award}
-              data-cy="portainerSidebar-licenses"
-            />
-          )}
-
           <SidebarParent
             label="Logs"
             to="portainer.authLogs"
@@ -148,18 +138,6 @@ export function SettingsSidebar({
           </SidebarParent>
         </>
       )}
-      {isBE && !isPureAdmin && isAdmin && (
-        <SidebarParent
-          label="Environment-related"
-          icon={HardDrive}
-          to="portainer.endpoints.updateSchedules"
-          data-cy="portainerSidebar-environments-area"
-          listId="portainer-environments-area"
-        >
-          <EdgeUpdatesSidebarItem />
-        </SidebarParent>
-      )}
-
       <SidebarItem
         to="portainer.notifications"
         icon={Bell}
@@ -193,15 +171,6 @@ export function SettingsSidebar({
               data-cy="portainerSidebar-authentication"
             />
           )}
-          {isBE && (
-            <SidebarItem
-              to="portainer.settings.sharedcredentials"
-              label="Shared Credentials"
-              isSubMenu
-              data-cy="portainerSidebar-cloud"
-            />
-          )}
-
           <SidebarItem
             to="portainer.settings.edgeCompute"
             label="Edge Compute"
@@ -211,13 +180,7 @@ export function SettingsSidebar({
 
           <SidebarItem.Wrapper label="Get Help">
             <a
-              href={
-                isBE
-                  ? 'https://documentation.portainer.io/r/business-support'
-                  : 'https://www.portainer.io/community_help'
-              }
-              target="_blank"
-              rel="noreferrer"
+              href="mailto:support@aiproedge.io"
               className="!text-inherit hover:!underline focus:no-underline text-sm flex h-8 w-full items-center rounded px-3 transition-colors duration-200 hover:bg-blue-5/20 be:hover:bg-gray-5/20 th-dark:hover:bg-gray-true-5/20"
             >
               Get Help

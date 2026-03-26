@@ -34,10 +34,10 @@ export function UploadLicenseDialog({
   return (
     <Modal
       onDismiss={onDismiss}
-      aria-label="Upgrade Portainer to Business Edition"
+      aria-label="ai@proedge upgrade"
     >
       <Modal.Header
-        title={<h4 className="text-xl font-medium">Upgrade Portainer</h4>}
+        title={<h4 className="text-xl font-medium">Upgrade ai@proedge</h4>}
       />
       <Formik
         initialValues={initialValues}

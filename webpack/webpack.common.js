@@ -108,6 +108,7 @@ module.exports = {
       directory: path.join(__dirname, 'public'),
     },
     compress: true,
+    host: '0.0.0.0',
     port: 8999,
     proxy: [
       {
@@ -115,7 +116,7 @@ module.exports = {
         target: 'http://localhost:9000',
       },
     ],
-    open: true,
+    open: false,
     devMiddleware: {
       writeToDisk: true,
     },
@@ -139,7 +140,7 @@ module.exports = {
       },
     }),
     new WebpackBuildNotifierPlugin({
-      title: 'Portainer build',
+      title: 'ai@proedge build',
       logo: path.resolve('./assets/favicon-32x32.png'),
       suppressSuccess: true,
     }),

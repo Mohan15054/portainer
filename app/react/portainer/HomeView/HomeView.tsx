@@ -16,8 +16,6 @@ import { buildConfirmButton } from '@@/modals/utils';
 import { EnvironmentList } from './EnvironmentList';
 import { EdgeLoadingSpinner } from './EdgeLoadingSpinner';
 import { MotdPanel } from './MotdPanel';
-import { LicenseNodePanel } from './LicenseNodePanel';
-import { BackupFailedPanel } from './BackupFailedPanel';
 
 export function HomeView() {
   const { clear: clearStore } = useStore(environmentStore);
@@ -66,11 +64,9 @@ export function HomeView() {
         breadcrumbs={[{ label: 'Environments' }]}
       />
 
-      {process.env.PORTAINER_EDITION !== 'CE' && <LicenseNodePanel />}
-
       <MotdPanel />
 
-      {process.env.PORTAINER_EDITION !== 'CE' && <BackupFailedPanel />}
+      <br />
 
       {connectingToEdgeEndpoint ? (
         <EdgeLoadingSpinner />

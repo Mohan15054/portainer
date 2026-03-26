@@ -91,7 +91,7 @@ export function EnvironmentBrowseButtons({
           onClick={onClickDisconnect}
           className="!m-0 w-full !py-0 opacity-60"
           size="medium"
-          color="primary"
+          color="dangerlight"
         >
           Disconnect
         </Button>

@@ -16,12 +16,12 @@ export const options = [
     label: 'Download backup file',
     value: BackupFormType.File,
   },
-  {
-    id: 'backup_s3',
-    icon: <BadgeIcon icon={UploadCloud} />,
-    label: 'Store in S3',
-    description: 'Define a cron schedule',
-    value: BackupFormType.S3,
-    feature: FeatureId.S3_BACKUP_SETTING,
-  },
+  // {
+  //   id: 'backup_s3',
+  //   icon: <BadgeIcon icon={UploadCloud} />,
+  //   label: 'Store in S3',
+  //   description: 'Define a cron schedule',
+  //   value: BackupFormType.S3,
+  //   feature: FeatureId.S3_BACKUP_SETTING,
+  // },
 ];

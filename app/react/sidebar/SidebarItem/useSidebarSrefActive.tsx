@@ -22,7 +22,7 @@ export type PathOptions = {
 export function useSidebarSrefActive(
   to: string,
   // default values are the classes used in the sidebar for an active item
-  activeClassName: string = 'bg-graphite-500',
+  activeClassName: string = 'bg-[var(--sidebar-item-active-bg)] text-[var(--sidebar-item-active-text)] font-semibold',
   params: Partial<Record<string, string>> = {},
   options: TransitionOptions = {},
   pathOptions: PathOptions = {

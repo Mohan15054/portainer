@@ -93,7 +93,7 @@ export function SidebarParent({
     <ul
       id={listId}
       // pl-11 must be important because it needs to avoid the padding from '.root ul' in sidebar.module.css
-      className={clsx('text-white !pl-11', {
+      className={clsx('text-[var(--sidebar-text-color)] !pl-11', {
         hidden: !isExpanded,
         block: isExpanded,
       })}

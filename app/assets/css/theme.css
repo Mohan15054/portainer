@@ -71,20 +71,21 @@
   --grey-62: #fdfdfd;
   --grey-63: #121212;
 
-  --blue-1: #219;
-  --blue-2: #337ab7;
-  --blue-3: #738bc0;
-  --blue-4: #23527c;
-  --blue-5: #30426a;
-  --blue-6: #577bc9;
-  --blue-7: #6b9aff;
-  --blue-8: #90ccff;
-  --blue-9: #3ea6ff;
-  --blue-10: #61b6ff;
-  --blue-11: #3ea5ff;
-  --blue-12: #41a6ff;
-  --blue-14: #357ebd;
-  --blue-15: #36bffa;
+  /* ai@proedge brand orange palette (replaces legacy Portainer blue) */
+  --blue-1: #c05200;
+  --blue-2: #ea6c0a;
+  --blue-3: #d96008;
+  --blue-4: #c05200;
+  --blue-5: #9a3a12;
+  --blue-6: #f97316;
+  --blue-7: #fb923c;
+  --blue-8: #fdba74;
+  --blue-9: #f97316;
+  --blue-10: #fb923c;
+  --blue-11: #fdba74;
+  --blue-12: #fed7aa;
+  --blue-14: #c2570c;
+  --blue-15: #f97316;
 
   --red-1: #a94442;
   --red-2: #c7254e;
@@ -113,8 +114,19 @@
   --bg-main-color: var(--white-color);
   --bg-body-color: var(--grey-62);
   --bg-checkbox-border-color: var(--grey-49);
-  --bg-sidebar-color: var(--graphite-700);
-  --bg-sidebar-nav-color: var(--graphite-600);
+  /* ai@proedge sidebar - light theme: clean white panel */
+  --bg-sidebar-color: #f8fafc;
+  --bg-sidebar-nav-color: #f1f5f9;
+  /* ai@proedge sidebar semantic tokens - light */
+  --sidebar-text-color: #1e293b;
+  --sidebar-text-muted-color: #64748b;
+  --sidebar-item-hover-bg: rgba(15, 22, 50, 0.07);
+  --sidebar-item-active-bg: rgba(249, 115, 22, 0.10);
+  --sidebar-item-active-text: #c2570c;
+  --sidebar-section-title-color: #94a3b8;
+  --sidebar-border-color: #e2e8f0;
+  --sidebar-toggle-bg: #e2e8f0;
+  --sidebar-toggle-text: #64748b;
   --bg-widget-color: var(--white-color);
   --bg-widget-header-color: var(--grey-10);
   --bg-widget-table-color: var(--ui-gray-3);
@@ -270,6 +282,20 @@
 /* Dark Theme */
 [theme='dark'] {
   --BE-only: var(--ui-gray-6);
+
+  /* ai@proedge sidebar - dark theme uses deep navy */
+  --bg-sidebar-color: #0c1120;
+  --bg-sidebar-nav-color: #0a0e1a;
+  /* ai@proedge sidebar semantic tokens - dark */
+  --sidebar-text-color: #e2e8f0;
+  --sidebar-text-muted-color: #94a3b8;
+  --sidebar-item-hover-bg: rgba(255, 255, 255, 0.07);
+  --sidebar-item-active-bg: rgba(249, 115, 22, 0.18);
+  --sidebar-item-active-text: #fb923c;
+  --sidebar-section-title-color: #64748b;
+  --sidebar-border-color: #1e293b;
+  --sidebar-toggle-bg: #1e293b;
+  --sidebar-toggle-text: #94a3b8;
 
   --text-log-viewer-color-json-grey: var(--text-log-viewer-color);
   --text-log-viewer-color-json-magenta: var(--text-log-viewer-color);
@@ -441,19 +467,18 @@
 /* High Contrast Theme */
 [theme='highcontrast'] {
   --BE-only: var(--ui-gray-6);
-  --text-log-viewer-color-json-grey: var(--text-log-viewer-color);
-  --text-log-viewer-color-json-magenta: var(--text-log-viewer-color);
-  --text-log-viewer-color-json-yellow: var(--text-log-viewer-color);
-  --text-log-viewer-color-json-green: var(--text-log-viewer-color);
-  --text-log-viewer-color-json-red: var(--text-log-viewer-color);
-  --text-log-viewer-color-json-blue: var(--text-log-viewer-color);
-
-  --bg-card-color: var(--black-color);
-  --bg-main-color: var(--black-color);
-  --bg-body-color: var(--black-color);
-  --bg-checkbox-border-color: var(--grey-8);
+  /* sidebar */
   --bg-sidebar-color: var(--black-color);
   --bg-sidebar-nav-color: var(--black-color);
+  --sidebar-text-color: #ffffff;
+  --sidebar-text-muted-color: #aaaaaa;
+  --sidebar-item-hover-bg: rgba(255,255,255,0.1);
+  --sidebar-item-active-bg: rgba(249,115,22,0.25);
+  --sidebar-item-active-text: #fbbf24;
+  --sidebar-section-title-color: #aaaaaa;
+  --sidebar-border-color: #ffffff;
+  --sidebar-toggle-bg: #333;
+  --sidebar-toggle-text: #ffffff;
   --bg-widget-color: var(--black-color);
   --bg-widget-header-color: var(--black-color);
   --bg-widget-table-color: var(--black-color);

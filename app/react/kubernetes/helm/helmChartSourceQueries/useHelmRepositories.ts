@@ -56,7 +56,7 @@ export function useHelmRepoOptions() {
           options: [
             {
               label:
-                'Installing from an OCI registry is a Portainer Business Feature',
+                'Installing from an OCI registry requires a premium plan',
               value: {},
               disabled: true,
             },

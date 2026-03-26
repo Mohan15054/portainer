@@ -48,7 +48,7 @@ function TitleContent({ isComposeFormat }: { isComposeFormat?: boolean }) {
       {isComposeFormat && (
         <TextTip color="orange">
           <p>
-            Portainer no longer supports{' '}
+            ai@proedge no longer supports{' '}
             <a
               href="https://docs.docker.com/compose/compose-file/"
               target="_blank"

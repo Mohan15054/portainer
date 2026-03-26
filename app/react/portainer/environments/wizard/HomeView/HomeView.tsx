@@ -42,22 +42,22 @@ export function HomeView() {
 
                   {localEnvironmentAdded.status === 'error' && (
                     <p>
-                      We could not connect your local environment to Portainer.
+                      We could not connect your local environment to ai@proedge.
                       <br />
                       Please ensure your environment is correctly exposed. For
                       help with installation visit{' '}
                       <a
-                        href="https://documentation.portainer.io/quickstart/"
+                        href="https://docs.aiproedge.io/quickstart/"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        https://documentation.portainer.io/quickstart
+                        https://docs.aiproedge.io/quickstart
                       </a>
                     </p>
                   )}
 
                   <p>
-                    Get started below with your local portainer or connect more
+                    Get started below with your local environment or connect more
                     container environments.
                   </p>
                 </div>
